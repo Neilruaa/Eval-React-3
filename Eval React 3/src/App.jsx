@@ -9,8 +9,6 @@ function App() {
     <BrowserRouter>
       <nav>
         <Link to="/">Home</Link>
-        <b>      </b>
-        <Link to="/items">Movies</Link>
       </nav>
       <Routes>
         <Route path="/" element={<Home />} />
