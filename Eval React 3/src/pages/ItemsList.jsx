@@ -4,13 +4,14 @@ import { Link } from 'react-router-dom'
 export default function ItemsList() {
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(false)
+  const [year, setYear] = useState('2020')
 
   useEffect(() => {
     const fetchMovies = async () => {
       setLoading(true)
       try {
         const response = await fetch(
-          `https://www.omdbapi.com/?s=movie&type=movie&apikey=9abe8f0d`
+          `https://www.omdbapi.com/?s=movie&y=${year}&type=movie&apikey=9abe8f0d`
         )
         const data = await response.json()
         setItems(data.Search || [])
@@ -21,11 +22,25 @@ export default function ItemsList() {
     }
     
     fetchMovies()
-  }, [])
+  }, [year])
+
+  const handleYearChange = (e) => {
+    setYear(e.target.value)
+  }
 
   return (
     <div>
       <h1>Movies</h1>
+      <div>
+        <label>Select Year: </label>
+        <input
+          type="number"
+          value={year}
+          onChange={handleYearChange}
+          min="1900"
+          max="2025"
+        />
+      </div>
 
       {loading && <p>Loading...</p>}
 
